@@ -54,11 +54,12 @@ def voting_page(request):
 def results_page(request):
     """Menampilkan hasil pemungutan suara per kandidat."""
     kandidat_list = Kandidat.objects.order_by('-jumlah_suara', 'nomor_urut')
-    total_voters = Pemilih.objects.filter(sudah_memilih=True).count()
-    total_suara = max(total_voters, sum(kandidat.jumlah_suara for kandidat in kandidat_list))
+    total_suara = sum(kandidat.jumlah_suara for kandidat in kandidat_list)
+    total_pemilih_sudah_memilih = Pemilih.objects.filter(sudah_memilih=True).count()
     return render(request, 'voting/results.html', {
         'kandidat_list': kandidat_list,
         'total_suara': total_suara,
+        'total_pemilih_sudah_memilih': total_pemilih_sudah_memilih,
     })
 
 

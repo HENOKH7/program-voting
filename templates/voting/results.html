@@ -75,10 +75,49 @@
             margin: 0 0 24px;
             color: var(--ink-soft);
             font-size: 16px;
+            display: grid;
+            gap: 10px;
         }
 
         .summary strong {
             color: var(--brand);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .summary-card {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .summary-label {
+            display: block;
+            font-size: 13px;
+            color: var(--ink-soft);
+            margin-bottom: 6px;
+        }
+
+        .summary-value {
+            display: block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            color: var(--ink-strong);
+        }
+
+        .warning {
+            border: 1px solid #f8c86b;
+            background: #fff7e6;
+            color: #8a5b00;
+            border-radius: 14px;
+            padding: 12px 14px;
+            line-height: 1.5;
         }
 
         .card {
@@ -169,7 +208,24 @@
             <h1>Hasil Pemungutan Suara</h1>
             <a class="back" href="{% url 'voting:login_voter' %}">Kembali ke Login</a>
         </div>
-        <p class="summary">Total suara masuk: <strong>{{ total_suara }}</strong></p>
+        <div class="summary">
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <span class="summary-label">Total suara kandidat tercatat</span>
+                    <span class="summary-value">{{ total_suara }}</span>
+                </div>
+                <div class="summary-card">
+                    <span class="summary-label">Total pemilih yang sudah memilih</span>
+                    <span class="summary-value">{{ total_pemilih_sudah_memilih }}</span>
+                </div>
+            </div>
+
+            {% if total_suara != total_pemilih_sudah_memilih %}
+                <div class="warning">
+                    Ada selisih data antara suara kandidat dan jumlah pemilih yang sudah memilih. Ini menandakan data voting belum sepenuhnya sinkron.
+                </div>
+            {% endif %}
+        </div>
 
         {% for kandidat in kandidat_list %}
             <div class="card {% if forloop.first %}winner{% endif %}">

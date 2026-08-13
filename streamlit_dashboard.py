@@ -105,7 +105,6 @@ def fetch_dashboard_data() -> tuple[pd.DataFrame, dict]:
     sudah_memilih = int(stats_df.loc[0, "sudah_memilih"] or 0)
     belum_memilih = max(total_pemilih - sudah_memilih, 0)
     total_suara = int(kandidat_df["jumlah_suara"].sum()) if not kandidat_df.empty else 0
-    total_suara = max(total_suara, sudah_memilih)
     partisipasi = (sudah_memilih / total_pemilih * 100) if total_pemilih else 0.0
 
     stats = {
@@ -140,6 +139,13 @@ col3.metric("Belum Memilih", stats["belum_memilih"])
 col4.metric("Partisipasi", f"{stats['partisipasi']:.1f}%")
 
 st.progress(min(stats["partisipasi"] / 100, 1.0), text=f"Partisipasi saat ini: {stats['partisipasi']:.1f}%")
+
+if stats["sudah_memilih"] != stats["total_suara"]:
+    selisih = stats["sudah_memilih"] - stats["total_suara"]
+    st.warning(
+        f"Ada selisih data: {stats['sudah_memilih']} pemilih sudah memilih, tetapi suara kandidat yang tercatat baru {stats['total_suara']}. Selisih {selisih} ini perlu dicek."
+    )
+    st.info("Jika ini data dummy, Anda bisa sinkronkan hasil kandidat agar total suara sama dengan jumlah pemilih yang sudah memilih.")
 
 if kandidat_df.empty:
     st.warning("Data kandidat belum tersedia. Tambahkan kandidat melalui admin Django.")
