@@ -13,6 +13,9 @@
         "${workspaceFolder}\\.vscode\\init-git-project.ps1",
         "-CreateRemote"
       ],
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
       "presentation": { "reveal": "always", "panel": "shared" },
       "problemMatcher": []
     }

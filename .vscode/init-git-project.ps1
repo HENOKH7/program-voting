@@ -72,6 +72,7 @@ try {
 }
 
 if ($CreateRemote) {
+  $originUrl = & $gitExe remote get-url origin 2>$null
   $ghPath = Find-GhExe
   if (-not $ghPath) {
     Write-Warning "GitHub CLI (gh) tidak ditemukan. Install gh untuk fitur pembuatan remote otomatis."
@@ -79,10 +80,16 @@ if ($CreateRemote) {
   }
 
   Write-Host "Menggunakan gh di: $ghPath"
-  Write-Host "Membuat repository di GitHub dengan nama '$RepoName' (visibility: $Visibility) dan push..."
-  $args = @('repo','create',$RepoName,"--$Visibility","--source=.","--remote=origin","--push")
-  $proc = Start-Process -FilePath $ghPath -ArgumentList $args -NoNewWindow -Wait -PassThru
-  if ($proc.ExitCode -eq 0) { Write-Host "Remote dibuat dan push selesai." } else { Write-Warning "Gagal membuat remote lewat gh (exit $($proc.ExitCode))." }
+  if ($originUrl) {
+    Write-Host "Remote origin sudah ada: $originUrl"
+    & $gitExe push -u origin HEAD
+    Write-Host "Push ke remote yang sudah ada selesai."
+  } else {
+    Write-Host "Membuat repository di GitHub dengan nama '$RepoName' (visibility: $Visibility) dan push..."
+    $args = @('repo','create',$RepoName,"--$Visibility","--source=.","--remote=origin","--push")
+    $proc = Start-Process -FilePath $ghPath -ArgumentList $args -NoNewWindow -Wait -PassThru
+    if ($proc.ExitCode -eq 0) { Write-Host "Remote dibuat dan push selesai." } else { Write-Warning "Gagal membuat remote lewat gh (exit $($proc.ExitCode))." }
+  }
 }
 
 Write-Host "Selesai."
