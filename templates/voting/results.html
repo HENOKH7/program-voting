@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Voting</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Mulish:wght@400;600;700&display=swap');
+
+        :root {
+            --bg: #f7f9ff;
+            --ink-strong: #10223f;
+            --ink-soft: #4f6286;
+            --brand: #0f5f98;
+            --line: #d4e2f5;
+            --surface: rgba(255, 255, 255, 0.9);
+            --leader-bg: #ecfdf5;
+            --leader-line: #99f6cf;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Mulish', sans-serif;
+            color: var(--ink-strong);
+            padding: 34px 18px 50px;
+            background:
+                radial-gradient(circle at 0% 10%, #d9efff 0%, transparent 26%),
+                radial-gradient(circle at 100% 0%, #dbffe8 0%, transparent 26%),
+                linear-gradient(165deg, #f8fbff, var(--bg));
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: 20px;
+            padding: 24px;
+            background: var(--surface);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 16px 35px rgba(16, 24, 40, 0.12);
+            animation: appear 0.45s ease;
+        }
+
+        .head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(28px, 4.4vw, 38px);
+        }
+
+        .back {
+            text-decoration: none;
+            border-radius: 10px;
+            padding: 10px 14px;
+            color: #fff;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0f5f98, #0f766e);
+            font-size: 14px;
+        }
+
+        .summary {
+            margin: 0 0 24px;
+            color: var(--ink-soft);
+            font-size: 16px;
+        }
+
+        .summary strong {
+            color: var(--brand);
+        }
+
+        .card {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+            background: #fff;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 22px;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .meta {
+            margin-top: 10px;
+            color: #4a5d81;
+            font-size: 14px;
+            line-height: 1.55;
+            grid-column: 1 / -1;
+        }
+
+        .score {
+            min-width: 120px;
+            text-align: center;
+            border-radius: 12px;
+            padding: 10px 12px;
+            background: #ecf6ff;
+            color: var(--brand);
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .winner {
+            background: var(--leader-bg);
+            border-color: var(--leader-line);
+        }
+
+        .empty {
+            text-align: center;
+            padding: 26px;
+            border-radius: 12px;
+            border: 1px dashed #c6d7ed;
+            color: #526585;
+            background: rgba(255, 255, 255, 0.75);
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 620px) {
+            .container {
+                padding: 18px;
+            }
+
+            .card {
+                grid-template-columns: 1fr;
+            }
+
+            .score {
+                width: 100%;
+            }
+
+            .back {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="head">
+            <h1>Hasil Pemungutan Suara</h1>
+            <a class="back" href="{% url 'voting:login_voter' %}">Kembali ke Login</a>
+        </div>
+        <p class="summary">Total suara masuk: <strong>{{ total_suara }}</strong></p>
+
+        {% for kandidat in kandidat_list %}
+            <div class="card {% if forloop.first %}winner{% endif %}">
+                <h3>{{ kandidat.nomor_urut }}. {{ kandidat.nama }}</h3>
+                <div class="score">{{ kandidat.jumlah_suara }} suara</div>
+                <div class="meta">{{ kandidat.visi_misi|linebreaksbr }}</div>
+            </div>
+        {% empty %}
+            <div class="empty">Belum ada data suara yang masuk.</div>
+        {% endfor %}
+    </div>
+</body>
+</html>

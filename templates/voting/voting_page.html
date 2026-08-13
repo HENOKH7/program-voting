@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting Ketua OSIS</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&family=Manrope:wght@400;500;600&display=swap');
+
+        :root {
+            --bg-1: #f7fbff;
+            --bg-2: #ebfff5;
+            --ink-strong: #11203f;
+            --ink-soft: #506286;
+            --brand: #0f766e;
+            --brand-2: #0f5f98;
+            --accent: #ea580c;
+            --line: #d7e4f6;
+            --card: rgba(255, 255, 255, 0.86);
+            --shadow: 0 14px 36px rgba(16, 24, 40, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 32px 18px 48px;
+            font-family: 'Manrope', sans-serif;
+            color: var(--ink-strong);
+            background:
+                radial-gradient(circle at 10% 8%, #ddf4ff 0%, transparent 28%),
+                radial-gradient(circle at 94% 0%, #e2ffe9 0%, transparent 28%),
+                linear-gradient(160deg, var(--bg-1), var(--bg-2));
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: 20px;
+            padding: 24px;
+            background: linear-gradient(140deg, rgba(255, 255, 255, 0.93), rgba(244, 250, 255, 0.92));
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(8px);
+            margin-bottom: 24px;
+            animation: fade-slide 0.45s ease;
+        }
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tag {
+            display: inline-block;
+            border-radius: 999px;
+            border: 1px solid #bfe1f5;
+            background: #ecf7ff;
+            color: #0f5f98;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 11px;
+            padding: 6px 11px;
+        }
+
+        h1 {
+            margin: 14px 0 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(28px, 5vw, 40px);
+            line-height: 1.12;
+        }
+
+        .welcome {
+            margin: 0;
+            color: var(--ink-soft);
+            font-size: 16px;
+        }
+
+        .result-link {
+            border-radius: 10px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 10px 14px;
+            background: linear-gradient(135deg, #ea580c, #c2410c);
+            transition: transform 0.18s ease;
+        }
+
+        .result-link:hover {
+            transform: translateY(-1px);
+        }
+
+        .error {
+            margin: 16px 0 0;
+            background: #fee2e2;
+            color: #9a1f1f;
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 10px 24px rgba(17, 24, 39, 0.1);
+            overflow: hidden;
+            padding: 14px;
+            animation: fade-slide 0.52s ease;
+            animation-delay: calc(var(--index) * 0.08s);
+            animation-fill-mode: both;
+        }
+
+        .photo {
+            width: 100%;
+            aspect-ratio: 5 / 4;
+            object-fit: cover;
+            border-radius: 12px;
+            background: linear-gradient(130deg, #d6e4ff 0%, #e4f8f2 100%);
+        }
+
+        .order {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid #cce4f7;
+            color: #0f5f98;
+            background: #edf7ff;
+            font-weight: 700;
+        }
+
+        .card h3 {
+            margin: 10px 0 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            line-height: 1.2;
+            color: var(--ink-strong);
+        }
+
+        .card p {
+            margin: 0;
+            color: #495a7a;
+            line-height: 1.55;
+            font-size: 14px;
+            min-height: 95px;
+        }
+
+        .vote-form {
+            margin-top: 16px;
+        }
+
+        .vote-form button {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.18s ease, filter 0.18s ease;
+        }
+
+        .vote-form button:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.03);
+        }
+
+        .empty {
+            text-align: center;
+            padding: 28px;
+            color: #4e6186;
+            background: rgba(255, 255, 255, 0.88);
+            border-radius: 14px;
+            border: 1px dashed #c7d9ef;
+        }
+
+        @keyframes fade-slide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 720px) {
+            .hero {
+                padding: 18px;
+            }
+
+            .hero-top {
+                align-items: flex-start;
+            }
+
+            .result-link {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section class="hero">
+            <div class="hero-top">
+                <span class="tag">E-Voting Ketua OSIS</span>
+                <a class="result-link" href="{% url 'voting:results_page' %}">Lihat Hasil Sementara</a>
+            </div>
+            <h1>Pilih Calon Ketua OSIS</h1>
+            <p class="welcome">Selamat datang, <strong>{{ pemilih.nama }}</strong>. Periksa calon dengan teliti sebelum mengirim pilihan.</p>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+        </section>
+
+        <div class="grid">
+            {% for kandidat in kandidat_list %}
+                <div class="card" style="--index: {{ forloop.counter0 }};">
+                    {% if kandidat.foto %}
+                        <img class="photo" src="{{ kandidat.foto.url }}" alt="Foto {{ kandidat.nama }}">
+                    {% else %}
+                        <div class="photo" aria-label="Foto belum tersedia"></div>
+                    {% endif %}
+
+                    <span class="order">Nomor Urut {{ kandidat.nomor_urut }}</span>
+                    <h3>{{ kandidat.nama }}</h3>
+                    <p>{{ kandidat.visi_misi|linebreaksbr }}</p>
+
+                    <form method="post" action="{% url 'voting:submit_vote' %}" class="vote-form" onsubmit="return confirm('Apakah Anda yakin memilih {{ kandidat.nama }}? Pilihan ini tidak dapat diubah setelah dikirim.');">
+                        {% csrf_token %}
+                        <input type="hidden" name="kandidat_id" value="{{ kandidat.id }}">
+                        <button type="submit">Pilih {{ kandidat.nama }}</button>
+                    </form>
+                </div>
+            {% empty %}
+                <div class="empty">Belum ada kandidat yang tersedia.</div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
