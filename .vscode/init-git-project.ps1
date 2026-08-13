@@ -16,6 +16,24 @@ function Find-GitExe {
   return $null
 }
 
+function Find-GhExe {
+  $cmd = (Get-Command gh -ErrorAction SilentlyContinue).Source
+  if ($cmd) { return $cmd }
+
+  $candidates = @(
+    "C:\\Program Files\\GitHub CLI\\gh.exe",
+    "C:\\Program Files (x86)\\GitHub CLI\\gh.exe",
+    "C:\\Progra~1\\GitHub CLI\\gh.exe",
+    "C:\\Users\\$env:USERNAME\\AppData\\Local\\Microsoft\\WindowsApps\\gh.exe"
+  )
+
+  foreach ($p in $candidates) {
+    if (Test-Path $p) { return $p }
+  }
+
+  return $null
+}
+
 $gitExe = Find-GitExe
 if (-not $gitExe) {
   Write-Error "Git tidak ditemukan. Pastikan Git terinstal dan dapat dijalankan."; exit 1
@@ -54,12 +72,13 @@ try {
 }
 
 if ($CreateRemote) {
-  $ghPath = (Get-Command gh -ErrorAction SilentlyContinue).Source
+  $ghPath = Find-GhExe
   if (-not $ghPath) {
     Write-Warning "GitHub CLI (gh) tidak ditemukan. Install gh untuk fitur pembuatan remote otomatis."
     exit 1
   }
 
+  Write-Host "Menggunakan gh di: $ghPath"
   Write-Host "Membuat repository di GitHub dengan nama '$RepoName' (visibility: $Visibility) dan push..."
   $args = @('repo','create',$RepoName,"--$Visibility","--source=.","--remote=origin","--push")
   $proc = Start-Process -FilePath $ghPath -ArgumentList $args -NoNewWindow -Wait -PassThru
